@@ -29,7 +29,7 @@ function App() {
       <Toaster />
 
       {user ? (
-        <div className="flex h-screen relative overflow-hidden">
+        <div className="relative flex h-[100dvh] overflow-hidden overscroll-none">
           <div className="">
             <SideBar isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
           </div>
@@ -82,7 +82,7 @@ function App() {
                 <span className="hidden sm:inline">credits</span>
               </button>
             </header>
-            <main className="min-h-0 flex-1 overflow-y-auto">
+            <main className="min-h-0 flex-1 overflow-hidden">
               <Suspense fallback={<Loading />}>
                 <Routes>
                   <Route path="/" element={<ChatBox />} />

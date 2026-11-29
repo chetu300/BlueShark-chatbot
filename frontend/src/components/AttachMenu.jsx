@@ -13,6 +13,7 @@ export default function AttachMenu({
   maxAttachments = 1,
   canUploadImages = false,
   imageUploadsRemaining = 0,
+  className = "",
   onAdd,
 }) {
   const [open, setOpen] = useState(false)
@@ -77,7 +78,7 @@ export default function AttachMenu({
   }
 
   return (
-    <div ref={rootRef} className="relative shrink-0">
+    <div ref={rootRef} className={`relative shrink-0 ${className}`}>
       <button
         type="button"
         disabled={disabled}

@@ -108,7 +108,7 @@ function SideBar({ isMenuOpen, setIsMenuOpen }) {
         />
       )}
       <div
-        className={`flex min-h-0 flex-col justify-between h-screen 
+        className={`flex min-h-0 flex-col justify-between h-[100dvh]
   w-72 md:w-80 p-5  
   bg-blue-300 dark:bg-black
   fixed md:relative top-0 left-0 z-50

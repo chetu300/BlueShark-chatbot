@@ -3,7 +3,7 @@ const providers = [
   { value: "groq", label: "Groq" },
 ]
 
-function AIProviderSelect({ value, onChange }) {
+function AIProviderSelect({ value, onChange, className = "" }) {
   const handleChange = (event) => {
     const provider = event.target.value
     localStorage.setItem("aiProvider", provider)
@@ -11,7 +11,7 @@ function AIProviderSelect({ value, onChange }) {
   }
 
   return (
-    <div className="relative flex shrink-0 items-center">
+    <div className={`relative flex shrink-0 items-center ${className}`}>
       <select
         aria-label="AI provider"
         title="Choose AI provider"

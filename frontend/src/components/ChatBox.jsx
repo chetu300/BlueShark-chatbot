@@ -315,25 +315,7 @@ function ChatBox() {
           disabled={loading}
           onRemove={(id) => setFiles((prev) => prev.filter((file) => file.id !== id))}
         />
-        <div className="flex items-center gap-2 rounded-3xl border border-gray-300 bg-gray-100 px-2 py-1.5 shadow-sm dark:border-white/15 dark:bg-[#303030] dark:text-white">
-          <AttachMenu
-            disabled={loading}
-            fileCount={files.length}
-            maxAttachments={plan.maxAttachments}
-            canUploadImages={plan.monthlyImageLimit > 0}
-            imageUploadsRemaining={imageUploadsRemaining}
-            onAdd={(next) => {
-              if (next.some((file) => file.type.startsWith("image/"))) {
-                if (aiProvider !== "gemini") {
-                  localStorage.setItem("aiProvider", "gemini")
-                  setAiProvider("gemini")
-                  toast("Images are read with Gemini. Provider switched to Gemini.")
-                }
-              }
-              setFiles((prev) => [...prev, ...next].slice(0, 5))
-            }}
-          />
-          <AIProviderSelect value={aiProvider} onChange={setAiProvider} />
+        <div className="flex flex-col items-stretch gap-1.5 rounded-3xl border border-gray-300 bg-gray-100 px-3 py-2 shadow-sm transition-colors focus-within:border-sky-400 focus-within:ring-4 focus-within:ring-sky-100 dark:border-white/15 dark:bg-[#303030] dark:text-white dark:focus-within:border-sky-500 dark:focus-within:ring-sky-950/50 sm:flex-row sm:items-center sm:gap-2 sm:px-2 sm:py-1.5">
           <textarea
             ref={promptRef}
             value={prompt}
@@ -341,30 +323,62 @@ function ChatBox() {
             onKeyDown={handlePromptKeyDown}
             disabled={loading || listening}
             rows={1}
-            className={`min-h-10 max-h-[200px] min-w-0 flex-1 resize-none overflow-y-hidden bg-transparent px-2 py-2 text-base leading-6 text-gray-900 outline-none placeholder:text-center placeholder:text-gray-500 dark:text-white dark:placeholder:text-gray-400 ${
+            className={`order-1 min-h-10 max-h-[200px] w-full resize-none overflow-y-hidden bg-transparent px-1 py-2 text-base leading-6 text-gray-900 outline-none placeholder:text-left placeholder:text-gray-500 dark:text-white dark:placeholder:text-gray-400 sm:order-3 sm:min-w-0 sm:flex-1 ${
               prompt ? "" : "lg:content-center"
             }`}
             placeholder={listening ? "Listening..." : "Type your prompt here"}
           />
-          <VoiceChatControl
-            ref={voiceRef}
-            prompt={prompt}
-            onSendMessage={sendMessage}
-            disabled={loading || freeCreditsExhausted}
-            onListeningChange={setListening}
-          />
-          <button
-            type="submit"
-            disabled={sendDisabled}
-            aria-label="Send"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-transform hover:scale-105 disabled:cursor-not-allowed disabled:opacity-80"
-          >
-            <img
-              src={loading ? assets.stop_icon : assets.send_icon}
-              alt=""
-              className="w-8 cursor-pointer drop-shadow-sm"
-            />
-          </button>
+          <div className="order-2 flex w-full items-center justify-between sm:contents">
+            <div className="flex items-center gap-1 sm:contents">
+              <AttachMenu
+                className="sm:order-1"
+                disabled={loading}
+                fileCount={files.length}
+                maxAttachments={plan.maxAttachments}
+                canUploadImages={plan.monthlyImageLimit > 0}
+                imageUploadsRemaining={imageUploadsRemaining}
+                onAdd={(next) => {
+                  if (next.some((file) => file.type.startsWith("image/"))) {
+                    if (aiProvider !== "gemini") {
+                      localStorage.setItem("aiProvider", "gemini")
+                      setAiProvider("gemini")
+                      toast(
+                        "Images are read with Gemini. Provider switched to Gemini."
+                      )
+                    }
+                  }
+                  setFiles((prev) => [...prev, ...next].slice(0, 5))
+                }}
+              />
+              <AIProviderSelect
+                value={aiProvider}
+                onChange={setAiProvider}
+                className="sm:order-2"
+              />
+            </div>
+            <div className="flex items-center gap-1 sm:contents">
+              <VoiceChatControl
+                ref={voiceRef}
+                className="sm:order-4"
+                prompt={prompt}
+                onSendMessage={sendMessage}
+                disabled={loading || freeCreditsExhausted}
+                onListeningChange={setListening}
+              />
+              <button
+                type="submit"
+                disabled={sendDisabled}
+                aria-label="Send"
+                className="order-5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-transform hover:scale-105 disabled:cursor-not-allowed disabled:opacity-80"
+              >
+                <img
+                  src={loading ? assets.stop_icon : assets.send_icon}
+                  alt=""
+                  className="w-8 cursor-pointer drop-shadow-sm"
+                />
+              </button>
+            </div>
+          </div>
         </div>
       </form>
     </div>

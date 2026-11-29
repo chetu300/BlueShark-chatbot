@@ -4,7 +4,7 @@ import useVoiceChat from "../hooks/useVoiceChat"
 import { useAppContext } from "../context/AppContext"
 
 const VoiceChatControl = forwardRef(function VoiceChatControl(
-  { prompt, onSendMessage, disabled, onListeningChange },
+  { prompt, onSendMessage, disabled, onListeningChange, className = "" },
   ref
 ) {
   const { axios, token } = useAppContext()
@@ -41,16 +41,18 @@ const VoiceChatControl = forwardRef(function VoiceChatControl(
   )
 
   return (
-    <VoiceAssistant
-      ref={voice.voiceRef}
-      disabled={disabled}
-      onTranscribe={transcribeAudio}
-      onListeningChange={(value) => {
-        voice.capturePromptOnStart(value)
-        onListeningChange?.(value)
-      }}
-      onResult={voice.sendVoiceMessage}
-    />
+    <div className={`shrink-0 ${className}`}>
+      <VoiceAssistant
+        ref={voice.voiceRef}
+        disabled={disabled}
+        onTranscribe={transcribeAudio}
+        onListeningChange={(value) => {
+          voice.capturePromptOnStart(value)
+          onListeningChange?.(value)
+        }}
+        onResult={voice.sendVoiceMessage}
+      />
+    </div>
   )
 })
 
