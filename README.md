@@ -24,16 +24,13 @@ BlueShark is a MERN-style AI chat product built with a React/Vite client and an 
 
 ## Key features
 
-- **Authentication:** Register and log in with email/password. Passwords are hashed with `bcryptjs`; the API issues a 30-day JWT used by protected routes.
-- **Saved chats:** Create, list, search, select, and delete conversations. Chat messages and attachment metadata are stored with each chat. Each user prompt and assistant reply displays its own relative timestamp.
-- **Streaming AI responses:** Stream chat completions from Gemini (through its OpenAI-compatible API) or Groq. The provider selection is remembered in browser local storage.
-- **Attachments and image understanding:** Attach up to five files per message. Text-based formats are included in the prompt; image understanding is supported with Gemini for JPEG, PNG, and WebP data URLs. Camera capture is available in supported browsers.
-- **Voice input:** Record audio in the browser, stop manually or after a pause, and transcribe with Groq Whisper (`whisper-large-v3-turbo`). English and Hinglish are supported by the transcription prompt. The transcript is sent as a normal chat message; assistant replies are text-only, with no spoken audio output.
-- **Credits and subscriptions:** The Free plan includes 40 chat credits that refresh every 24 hours, plus five image uploads per month. Basic, Pro, and Premium allowances are checked by the API and renew monthly through verified Stripe invoices. Stripe Checkout and Billing Portal support recurring subscriptions and cancellation; scheduling a cancellation switches the account to the Free allowance while retaining the Stripe subscription record until the paid period ends.
-- **Responsive interface:** Conversation search, a scrollable recent-chat list, a responsive top navigation bar with account credits, mobile sidebar navigation, light/dark theme, and a full-height chat layout with scrollable message history and a wide, centered prompt bar fixed at the bottom. The chat scrolls smoothly as messages arrive.
-- **Smart message input:** The roomy prompt textarea expands as you type, up to a maximum height. Enter sends a non-empty prompt; Shift+Enter inserts a new line. Sending is disabled while an AI response is generating or when both the prompt and attachments are empty.
-- **Formatted AI responses:** Assistant messages use BlueShark logo avatars and separate light/dark response cards that support Markdown and GitHub Flavored Markdown, including headings, lists, and tables. Prism.js highlights supported code languages. Code blocks show their language and have a Copy Code button.
-- **Development preview:** `VITE_DEMO_MODE=true` provides local sample data in Vite development mode. It is not a backend-connected or payment-enabled demo.
+- **Authentication:** Email/password registration and login with `bcryptjs` password hashing and JWT sessions.
+- **Saved chats:** Create, search, select, and delete conversations with stored messages and attachments.
+- **Streaming AI:** Real-time Gemini or Groq responses, with provider selection saved locally.
+- **Attachments and voice:** Send up to five files, use Gemini image understanding or camera capture, and transcribe voice prompts with Groq Whisper.
+- **Subscriptions and credits:** Free daily chat/image allowances and Stripe-managed Basic, Pro, and Premium plans.
+- **Responsive chat UI:** Searchable conversation history, mobile navigation, light/dark themes, expandable prompts, timestamps, and Markdown rendering.
+- **Development preview:** Optional local sample data via `VITE_DEMO_MODE=true` without backend or payment access.
 
 ## Architecture and data flow
 
@@ -305,29 +302,12 @@ find backend -path backend/node_modules -prune -o -name '*.js' -exec node --chec
 
 ## Security and performance notes
 
-- **Password storage:** `bcryptjs` hashes passwords with a generated salt before a user document is saved.
-- **Route authentication:** JWTs expire after 30 days. The `protect` middleware verifies the token and loads the corresponding user for protected routes.
-- **Webhook verification:** Stripe webhook payloads are read as raw bytes and verified against the Stripe signature before event handling. Paid invoice IDs are tracked to avoid applying the same invoice allowance more than once.
-- **Usage enforcement:** API-side plan checks enforce credit, image, and attachment limits. Credit/image usage is reserved with a conditional MongoDB update before the AI request.
-- **Request rate limits:** Authentication routes allow 10 requests per 15 minutes, while chat and message routes allow 30 requests per 15 minutes per client IP. Both return JSON `429` responses when exceeded.
-- **Payload limits:** JSON API bodies are limited to 20 MB and audio transcription bodies to 10 MB. Image data is sent inline to the AI provider and is not stored by the app.
-- **Production hardening to consider:** The server uses `cors()` without an explicit origin allowlist and does not configure Helmet. JWTs are stored in browser `localStorage`; review the token-storage and XSS threat model before production deployment. Configure HTTPS, restrict CORS, and add suitable security headers for a public deployment.
-- **Sensitive data handling:** Authenticated user lookups exclude the password hash, and login no longer logs user documents or credentials.
-- **Database indexes:** `User.email` is marked `unique`, which Mongoose can use to create a unique MongoDB index. No other explicit schema indexes are defined.
+- **Authentication and secrets:** Passwords use `bcryptjs`; JWT sessions expire in 30 days, and protected routes verify the token and user.
+- **Usage and payments:** API-side limits and conditional MongoDB credit reservations prevent misuse; Stripe webhooks verify signatures and invoice IDs.
+- **Rate and payload limits:** Auth allows 10 requests/15 minutes, chat and messages allow 30; JSON and audio payloads are capped at 20 MB and 10 MB.
+- **Production considerations:** Add explicit CORS rules, HTTPS, security headers, and hardened JWT storage before a public deployment. Password hashes and credentials are excluded from responses and logs.
 
-## Demo and project links
-
-- **Live demo:** [blue-shark-chatbot.vercel.app](https://blue-shark-chatbot.vercel.app)
-- **Screenshot framing:** All screenshots use a 1600 × 900 app viewport, without browser chrome or extra image margins.
-- **Screenshot:** [`Screenshots/login.png`](Screenshots/login.png)
-- **Desktop chat with scrollable conversations, message history, and daily free credits:** [`Screenshots/chat-desktop.png`](Screenshots/chat-desktop.png)
-- **Desktop plans dashboard and responsive navigation:** [`Screenshots/plans-desktop.png`](Screenshots/plans-desktop.png)
-- **Free-plan demo:** [`Screenshots/free-plan-demo.png`](Screenshots/free-plan-demo.png)
-- **Pro-plan demo:** [`Screenshots/pro-plan-demo.png`](Screenshots/pro-plan-demo.png)
-- **Free-plan dark mode:** [`Screenshots/free-plan-dark-demo.png`](Screenshots/free-plan-dark-demo.png)
-- **Pro-plan dark mode:** [`Screenshots/pro-plan-dark-demo.png`](Screenshots/pro-plan-dark-demo.png)
-- **Test user:** _Not provided. Add a dedicated demo account only after provisioning it safely._
-- **Test admin:** _No admin role or admin account is defined in this codebase._
+## Screenshots
 
 ![BlueShark login page](Screenshots/login.png)
 
