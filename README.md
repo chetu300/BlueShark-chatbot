@@ -2,7 +2,8 @@
 
 ### A full-stack AI chat application for persistent conversations, voice input, and multimodal prompts.
 
-> **Live app:** [blue-shark-chatbot.vercel.app](https://blue-shark-chatbot.vercel.app) · 
+> **Live app:** [blue-shark-chatbot.vercel.app](https://blue-shark-chatbot.vercel.app)
+> **GitHub repository:** [chetu300/BlueShark-chatbot](https://github.com/chetu300/BlueShark-chatbot) · **Backend:** [blueshark-backend.onrender.com](https://blueshark-backend.onrender.com)
 
 **Author:** Chetna Singh
 
@@ -34,8 +35,6 @@ BlueShark is a MERN-style AI chat product built with a React/Vite client and an 
 | Developer tooling | ESLint 9, Vite, Nodemon |
 
 ## Screenshots
-
-![BlueShark login page](Screenshots/login.png)
 
 ### Desktop chat and daily credits
 
