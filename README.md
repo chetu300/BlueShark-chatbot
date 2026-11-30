@@ -52,7 +52,6 @@ BlueShark is a MERN-style AI chat product built with a React/Vite client and an 
 
 ![BlueShark Free plan in dark mode](Screenshots/free-plan-dark-demo.png)
 
-![BlueShark Pro plan in dark mode](Screenshots/pro-plan-dark-demo.png)
 
 ## Key features
 
