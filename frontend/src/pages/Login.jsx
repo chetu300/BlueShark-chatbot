@@ -7,12 +7,12 @@ export default function Login() {
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
-  // useEffect(() => {
-  //   toast.success("Toaster is working!")
-  // }, [])
+  const [submitting, setSubmitting] = useState(false)
   const { axios, setToken } = useAppContext()
   const handleSubmit = async (e) => {
     e.preventDefault() //Stops the form from refreshing the page.
+    if (submitting) return
+    setSubmitting(true)
     const url = state === "login" ? "/api/user/login" : "/api/user/register"
     try {
       const { data } = await axios.post(url, { name, email, password })
@@ -24,6 +24,8 @@ export default function Login() {
       }
     } catch (error) {
       toast.error(error.response?.data?.message || error.message)
+    } finally {
+      setSubmitting(false)
     }
   }
   return (
@@ -95,8 +97,18 @@ export default function Login() {
             </span>
           </p>
         )}
-        <button className="bg-blue-600 hover:bg-blue-700 active:bg-blue-800  transition-all text-white w-full py-2 rounded-md cursor-pointer">
-          {state === "register" ? "Create Account" : "Login"}
+        <button
+          type="submit"
+          disabled={submitting}
+          className="bg-blue-600 hover:bg-blue-700 active:bg-blue-800  transition-all text-white w-full py-2 rounded-md cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {submitting
+            ? state === "register"
+              ? "Creating account..."
+              : "Logging in..."
+            : state === "register"
+              ? "Create Account"
+              : "Login"}
         </button>
       </form>
     </div>

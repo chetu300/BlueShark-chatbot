@@ -12,6 +12,7 @@ import axios from "axios"
 import toast from "react-hot-toast"
 
 axios.defaults.baseURL = import.meta.env.VITE_SERVER_URL
+axios.defaults.timeout = 30000
 
 const demoMode =
   import.meta.env.DEV && import.meta.env.VITE_DEMO_MODE === "true"
@@ -41,25 +42,6 @@ export const AppContextProvider = ({ children }) => {
       })
       if (data.success) {
         setUser(data.user)
-        if (data.user.subscriptionId) {
-          try {
-            const { data: subscriptionData } = await axios.get(
-              "/api/credit/subscription-status",
-              { headers: { Authorization: token } }
-            )
-            if (subscriptionData.success && subscriptionData.user) {
-              setUser((currentUser) => ({
-                ...currentUser,
-                ...subscriptionData.user,
-              }))
-            }
-          } catch (error) {
-            toast.error(
-              error.response?.data?.message ||
-                "Could not refresh subscription status"
-            )
-          }
-        }
       } else {
         toast.error(data.message)
       }
@@ -85,20 +67,7 @@ export const AppContextProvider = ({ children }) => {
         setChats(data.chats)
 
         if (data.chats.length === 0) {
-          await axios.get("/api/chat/create", {
-            headers: { Authorization: token },
-          })
-          const { data: refreshedData } = await axios.get("/api/chat/getchats", {
-            headers: { Authorization: token },
-          })
-          if (refreshedData.success && refreshedData.chats.length > 0) {
-            setChats(refreshedData.chats)
-            setSelectedChat(refreshedData.chats[0])
-          } else if (refreshedData.success) {
-            toast.error("Could not create a new chat")
-          } else {
-            toast.error(refreshedData.message)
-          }
+          setSelectedChat(null)
         } else {
           setSelectedChat(data.chats[0])
         }
@@ -157,6 +126,33 @@ export const AppContextProvider = ({ children }) => {
       setSelectedChat(null)
     }
   }, [user, fetchUserChats])
+
+  useEffect(() => {
+    if (!token || !user?.subscriptionId) return
+
+    let active = true
+    axios
+      .get("/api/credit/subscription-status", {
+        headers: { Authorization: token },
+      })
+      .then(({ data }) => {
+        if (active && data.success && data.user) {
+          setUser((currentUser) => ({ ...currentUser, ...data.user }))
+        }
+      })
+      .catch((error) => {
+        if (active) {
+          toast.error(
+            error.response?.data?.message ||
+              "Could not refresh subscription status"
+          )
+        }
+      })
+
+    return () => {
+      active = false
+    }
+  }, [setUser, token, user?.subscriptionId])
 
   //thme
 

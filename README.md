@@ -2,6 +2,8 @@
 
 ### A full-stack AI chat application for persistent conversations, voice input, and multimodal prompts.
 
+> **Live app:** [blue-shark-chatbot.vercel.app](https://blue-shark-chatbot.vercel.app) · 
+
 **Author:** Chetna Singh
 
 [![React](https://img.shields.io/badge/React-19.2.0-61DAFB?logo=react&logoColor=white)](https://react.dev/)
@@ -16,11 +18,42 @@
 [![Stripe](https://img.shields.io/badge/Stripe-19.2.1-635BFF?logo=stripe&logoColor=white)](https://stripe.com/)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-> **Live deployment:** Frontend: [blue-shark-chatbot.vercel.app](https://blue-shark-chatbot.vercel.app) · Backend: [blueshark-backend.onrender.com](https://blueshark-backend.onrender.com)
-
 ## Overview
 
 BlueShark is a MERN-style AI chat product built with a React/Vite client and an Express API backed by MongoDB and Mongoose. Users can register, sign in, maintain separate conversations, and choose a Gemini-compatible or Groq chat provider. The app also supports browser-recorded voice prompts transcribed through Groq Whisper, image and document attachments, and monthly plans billed through Stripe.
+
+## Tech stack
+
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React 19, Vite 7, Tailwind CSS 4, React Router 7, Axios, `react-markdown`, `remark-gfm`, `prismjs` |
+| Backend | Node.js, Express 5, Mongoose 8, `jsonwebtoken`, `bcryptjs` |
+| Database | MongoDB |
+| AI and voice | OpenAI SDK-compatible Gemini and Groq APIs; Groq Whisper |
+| Billing | Stripe Checkout, Billing Portal, and signed webhooks |
+| Developer tooling | ESLint 9, Vite, Nodemon |
+
+## Screenshots
+
+![BlueShark login page](Screenshots/login.png)
+
+### Desktop chat and daily credits
+
+![BlueShark desktop chat showing a saved conversation and chat composer](Screenshots/chat-desktop.png)
+
+### Desktop plans dashboard and responsive navigation
+
+![BlueShark plans dashboard filling the desktop viewport](Screenshots/plans-desktop.png)
+
+### Multiple image and file upload options
+
+![BlueShark chat showing image and file upload options](Screenshots/multiple-image-file-option.png)
+
+### Dark mode
+
+![BlueShark Free plan in dark mode](Screenshots/free-plan-dark-demo.png)
+
+![BlueShark Pro plan in dark mode](Screenshots/pro-plan-dark-demo.png)
 
 ## Key features
 
@@ -306,44 +339,6 @@ find backend -path backend/node_modules -prune -o -name '*.js' -exec node --chec
 - **Usage and payments:** API-side limits and conditional MongoDB credit reservations prevent misuse; Stripe webhooks verify signatures and invoice IDs.
 - **Rate and payload limits:** Auth allows 10 requests/15 minutes, chat and messages allow 30; JSON and audio payloads are capped at 20 MB and 10 MB.
 - **Production considerations:** Add explicit CORS rules, HTTPS, security headers, and hardened JWT storage before a public deployment. Password hashes and credentials are excluded from responses and logs.
-
-## Screenshots
-
-![BlueShark login page](Screenshots/login.png)
-
-### Desktop chat and daily credits
-
-![BlueShark desktop chat showing scrollable conversation topics, a multi-turn chat, daily free-credit balance, and centered composer](Screenshots/chat-desktop.png)
-
-### Desktop plans dashboard and responsive navigation
-
-![BlueShark plans dashboard filling the desktop viewport](Screenshots/plans-desktop.png)
-
-These Free and Pro screens are local demo-state previews only. No payment was made and no real subscription was activated.
-
-### Free plan
-
-![BlueShark Free plan demo](Screenshots/free-plan-demo.png)
-
-### Pro plan demo (simulated; no checkout)
-
-![BlueShark Pro plan demo](Screenshots/pro-plan-demo.png)
-### Dark mode
-
-![BlueShark Free plan in dark mode](Screenshots/free-plan-dark-demo.png)
-
-![BlueShark Pro plan in dark mode](Screenshots/pro-plan-dark-demo.png)
-
-## Tech stack
-
-| Layer | Technologies |
-| --- | --- |
-| Frontend | React 19, Vite 7, Tailwind CSS 4, React Router 7, Axios, `react-markdown`, `remark-gfm`, `prismjs` |
-| Backend | Node.js, Express 5, Mongoose 8, `jsonwebtoken`, `bcryptjs` |
-| Database | MongoDB |
-| AI and voice | OpenAI SDK-compatible Gemini and Groq APIs; Groq Whisper |
-| Billing | Stripe Checkout, Billing Portal, and signed webhooks |
-| Developer tooling | ESLint 9, Vite, Nodemon |
 
 ## License
 

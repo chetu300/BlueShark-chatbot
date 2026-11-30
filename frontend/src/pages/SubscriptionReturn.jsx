@@ -31,7 +31,7 @@ function SubscriptionReturn() {
 
         if (data.confirmed && data.user) {
           setUser((currentUser) => ({ ...currentUser, ...data.user }))
-          navigate("/credits", { replace: true })
+          navigate("/", { replace: true })
           return
         }
       } catch (error) {
